@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Glossy Nails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="form-card">
+        <a class="logo" href="/">GLOSSY NAILS</a>
+        <p class="eyebrow">PRIVATE OWNER ACCESS</p>
+        <h1>Welcome Back</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="password">Admin Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter admin password" required>
+            <button class="button full-button" type="submit">Login</button>
+        </form>
+
+        <p class="small-note">Authorized GLOSSY NAILS owner only.</p>
+    </main>
+</body>
+</html>

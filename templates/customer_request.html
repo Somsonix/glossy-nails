@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Visit | Glossy Nails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="/">GLOSSY NAILS</a>
+        <a class="nav-link" href="/">Home</a>
+    </header>
+
+    <main class="form-card">
+        <p class="eyebrow">WE ARE HAPPY TO SEE YOU</p>
+        <h1>Request Your Visit</h1>
+        <p>Your request will be sent to our team for approval.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="name">Your Name</label>
+            <input id="name" type="text" name="name" placeholder="Enter your full name" required maxlength="100">
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" name="phone" placeholder="Enter your phone number" required maxlength="30">
+
+            <button class="button full-button" type="submit">Submit Visit Request</button>
+        </form>
+
+        <p class="small-note">Your visit will be counted only after approval.</p>
+    </main>
+</body>
+</html>

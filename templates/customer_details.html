@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ customer.name }} | Glossy Nails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="/">GLOSSY NAILS</a>
+        <a class="nav-link" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <main class="dashboard">
+        <p class="eyebrow">LOYALTY PROFILE</p>
+        <h1>{{ customer.name }}</h1>
+        <p>{{ customer.phone }}</p>
+
+        <section class="panel">
+            <h2>Visit Summary</h2>
+            <div class="stats">
+                <div class="stat">
+                    <strong>{{ customer.total_visits }}</strong>
+                    <span>Total Visits</span>
+                </div>
+                <div class="stat">
+                    <strong>{{ progress }}/7</strong>
+                    <span>Current Cycle</span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ (progress / 7 * 100) }}%"></div>
+            </div>
+
+            {% if customer.total_visits > 0 and customer.total_visits % 7 == 0 %}
+                <p class="reward-highlight">50% OFF earned on the latest visit!</p>
+            {% else %}
+                <p>{{ visits_until_reward }} more approved visit(s) until the next 50% reward.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            <h2>Visit History</h2>
+            {% for visit in customer.visits|sort(attribute='visit_number', reverse=true) %}
+                <div class="request-item">
+                    <div>
+                        <strong>Visit #{{ visit.visit_number }}</strong>
+                        <small>{{ visit.visit_date.strftime('%d %b %Y, %I:%M %p') }}</small>
+                    </div>
+                    {% if visit.discount_percent == 50 %}
+                        <span class="reward-highlight">50% OFF</span>
+                    {% else %}
+                        <span class="small-note">No discount</span>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p>No visit history yet.</p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

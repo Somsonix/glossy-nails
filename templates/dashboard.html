@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Glossy Nails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="/">GLOSSY NAILS</a>
+        <a class="button" href="{{ url_for('admin_logout') }}">Logout</a>
+    </header>
+
+    <main class="dashboard">
+        <p class="eyebrow">OWNER CONTROL PANEL</p>
+        <h1>Welcome, Glossy Nails</h1>
+        <p>Manage customer visits and loyalty rewards.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="panel">
+            <h2>Pending Visit Requests</h2>
+
+            {% for item in pending_requests %}
+                <div class="request-item">
+                    <div>
+                        <strong>{{ item.name }}</strong>
+                        <p>{{ item.phone }}</p>
+                        <small>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+                    </div>
+                    <div class="actions">
+                        <form method="POST" action="{{ url_for('approve_visit', request_id=item.id) }}">
+                            <button class="button approve" type="submit">Approve</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('reject_visit', request_id=item.id) }}">
+                            <button class="button reject" type="submit">Reject</button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <p class="small-note">No pending requests right now.</p>
+            {% endfor %}
+        </section>
+
+        <section class="panel">
+            <h2>Our Customers</h2>
+
+            {% for customer in customers %}
+                <a class="customer-item" href="{{ url_for('customer_details', customer_id=customer.id) }}">
+                    <span>
+                        <strong>{{ customer.name }}</strong>
+                        <small>{{ customer.phone }}</small>
+                    </span>
+                    <span class="visit-count">{{ customer.total_visits }} visits →</span>
+                </a>
+            {% else %}
+                <p class="small-note">No approved customers yet.</p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
