@@ -116,7 +116,7 @@ def customer_request():
         db.session.add(new_request)
         db.session.commit()
 
-        flash("Your visit request has been sent to glossyy nailss!", "success")
+        flash("Your visit request has been sent to Glossyy Nailss!", "success")
         return redirect(url_for("customer_request"))
 
     return render_template("customer_request.html")

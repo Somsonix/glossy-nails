@@ -4,18 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | glossyy nailss</title>
+    <title>Admin Dashboard | Glossyy Nailss</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header class="navbar">
-        <a class="logo" href="/">glossyy nailss</a>
+        <a class="logo" href="/">Glossyy Nailss</a>
         <a class="button" href="{{ url_for('admin_logout') }}">Logout</a>
     </header>
 
     <main class="dashboard">
         <p class="eyebrow">OWNER CONTROL PANEL</p>
-        <h1>Welcome, glossyy nailss</h1>
+        <h1>Welcome, Glossyy Nailss</h1>
         <p>Manage customer visits and loyalty rewards.</p>
 
         {% with messages = get_flashed_messages(with_categories=true) %}

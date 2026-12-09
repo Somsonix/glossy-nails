@@ -4,31 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>glossyy nailss | Beauty & Rewards</title>
+    <title>Glossyy Nailss | Beauty & Rewards</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header class="navbar">
-        <a class="logo" href="/">glossyy nailss</a>
+        <a class="logo" href="/">Glossyy Nailss</a>
         <a class="nav-link" href="{{ url_for('admin_login') }}">Admin Login</a>
     </header>
 
     <main class="hero">
         <p class="eyebrow">BEAUTY • ELEGANCE • SELF LOVE</p>
         <h1>Your Nails,<br><span>Your Signature.</span></h1>
-        <p class="intro">Welcome to glossyy nailss. Beautiful nails deserve beautiful rewards.</p>
+        <p class="intro">Welcome to Glossyy Nailss. Beautiful nails deserve beautiful rewards.</p>
 
         <a class="button" href="{{ url_for('customer_request') }}">Request a Visit</a>
 
         <section class="qr-card">
             <h2>Scan to Request Your Visit</h2>
-            <img src="{{ url_for('static', filename='qr/visit.png') }}" alt="glossyy nailss customer QR code">
+            <img src="{{ url_for('static', filename='qr/visit.png') }}" alt="Glossyy Nailss customer QR code">
             <p>Scan with your phone camera or Google Lens.</p>
         </section>
 
         <p class="reward-note">Enjoy 50% OFF on every 7th approved visit.</p>
     </main>
 
-    <footer>© 2026 glossyy nailss · Made with love</footer>
+    <footer>© 2026 Glossyy Nailss · Made with love</footer>
 </body>
 </html>
